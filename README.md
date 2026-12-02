@@ -1,8 +1,7 @@
 # Wiki.js clickable image block
 
-A Wiki.js custom content block that overlays linked points and polygon areas on an image. This phase
-uses the standard YAML code editor; the requested drawing interface is deferred. See
-[UNDERSTANDING.md](UNDERSTANDING.md) for scope and compatibility notes.
+A [Wiki.js](https://js.wiki/) 3.x custom content block that overlays linked points and polygon areas on an image.
+See [UNDERSTANDING.md](UNDERSTANDING.md) for scope and compatibility notes.
 
 ![Animated illustration of three areas and three points on the building map](examples/building-map.gif)
 
