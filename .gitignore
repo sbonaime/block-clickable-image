@@ -1,0 +1,3 @@
+node_modules/
+*.wkblock
+.DS_Store
