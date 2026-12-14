@@ -5,8 +5,8 @@ See [UNDERSTANDING.md](UNDERSTANDING.md) for scope and compatibility notes.
 
 ![Animated illustration of three areas and three points on the building map](examples/building-map.gif)
 
-The illustration shows the [building map example](examples/building-map.md); some areas and points
-blink. Point icons use [Material Design Icons](https://github.com/Templarian/MaterialDesign)
+The illustration shows the [building map example](examples/building-map.md), including a star and
+a triangle area; some areas and points blink. Point icons use [Material Design Icons](https://github.com/Templarian/MaterialDesign)
 ([Apache 2.0](https://github.com/Templarian/MaterialDesign/blob/master/LICENSE)).
 
 ## Build and install

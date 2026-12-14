@@ -68,6 +68,16 @@ test('building map example has three areas and three differently styled points',
   const areas = entries.filter((entry) => entry.points.length > 1)
   assert.equal(areas.length, 3)
   assert.equal(points.length, 3)
+  const star = areas.find((area) => area.title === 'Meeting room star')
+  const triangle = areas.find((area) => area.title === 'Lounge triangle')
+  assert.equal(star?.points.length, 10)
+  assert.equal(triangle?.points.length, 3)
+  const turns = star.points.map(([x, y], index) => {
+    const [nextX, nextY] = star.points[(index + 1) % star.points.length]
+    const [afterX, afterY] = star.points[(index + 2) % star.points.length]
+    return (nextX - x) * (afterY - nextY) - (nextY - y) * (afterX - nextX)
+  })
+  assert.ok(turns.some((turn) => turn < 0) && turns.some((turn) => turn > 0), 'star must be concave')
   assert.equal(new Set(points.map((point) => point.icon)).size, 3)
   assert.ok(areas.some((area) => area.blink))
   assert.ok(points.some((point) => point.blink))

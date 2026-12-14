@@ -5,10 +5,10 @@ Upload the accompanying `building_map.png` to the Wiki.js File Manager under `im
 ````markdown
 ::block-clickable-image{src="/image/building_map.png" scale="50" align="center" title="Building map" titleAlign="center"}
 ```yaml
-- title: Meeting room area
+- title: Meeting room star
   tooltip_description: Open the meeting room guide.
   url: /guides/meeting-room
-  area: {{120,200},{590,200},{590,425},{120,425}}
+  area: {{355,200},{383,273},{462,277},{400,323},{421,398},{355,352},{289,398},{310,323},{248,277},{327,273}}
   color: blue
   blink: true
 
@@ -19,10 +19,10 @@ Upload the accompanying `building_map.png` to the Wiki.js File Manager under `im
   color: green
   blink: false
 
-- title: Lounge area
+- title: Lounge triangle
   tooltip_description: Open the lounge guide.
   url: /guides/lounge
-  area: {{940,200},{1210,200},{1210,425},{940,425}}
+  area: {{1075,205},{1200,410},{950,410}}
   color: purple
   blink: true
 
