@@ -134,7 +134,8 @@ export class BlockClickableImageElement extends LitElement {
       '--color': area.color,
       '--icon': `url("/_icons/mdi/${name}.svg")`
     }
-    return html`<a class="point" style=${styleMap(styles)} href=${area.href} aria-label=${area.title}
+    return html`<a class="point" style=${styleMap(styles)} href=${area.href ?? nothing}
+      role=${area.href ? nothing : 'img'} tabindex=${area.href ? nothing : '0'} aria-label=${area.title}
       aria-describedby=${active === area ? 'map-tooltip' : nothing}
       @pointerenter=${(event) => { this._hovered = this._tooltipPosition(area, event) }}
       @pointerleave=${() => { this._hovered = null }}
@@ -172,7 +173,8 @@ export class BlockClickableImageElement extends LitElement {
           ${ready ? html`
             <svg class="overlay" viewBox="0 0 ${this._width} ${this._height}" aria-label="Clickable areas">
               ${this._areas.filter((area) => area.points.length > 1).map((area) => svg`
-                <a href=${area.href} aria-label=${area.title}
+                <a href=${area.href ?? nothing} role=${area.href ? nothing : 'img'}
+                  tabindex=${area.href ? nothing : '0'} aria-label=${area.title}
                   aria-describedby=${tooltip?.area === area ? 'map-tooltip' : nothing}
                   @pointerenter=${(event) => { this._hovered = this._tooltipPosition(area, event) }}
                   @pointerleave=${() => { this._hovered = null }}

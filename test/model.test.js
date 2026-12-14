@@ -25,6 +25,18 @@ test('rejects unsafe URLs and invalid display parameters', () => {
   assert.throws(() => imageUrl('javascript:alert(1)'), /HTTP or HTTPS/)
 })
 
+test('allows entries without a URL or tooltip description', () => {
+  const [area] = parseAreas('- title: Room\n  area: [[1, 2], [5, 2], [5, 5]]')
+  assert.equal(area.href, null)
+  assert.equal(area.description, '')
+})
+
+test('treats blank optional YAML fields as omitted', () => {
+  const [area] = parseAreas('- title: Room\n  tooltip_description:\n  url:\n  area: [[1, 2], [5, 2], [5, 5]]')
+  assert.equal(area.href, null)
+  assert.equal(area.description, '')
+})
+
 test('uses color and blink for points and areas without requiring area icons', () => {
   const areas = parseAreas(
     item('[[1,2]]', '  color: blue\n  icon_color: red\n  blink: true\n  tooltip_font_size: 20\n') +

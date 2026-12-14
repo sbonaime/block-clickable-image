@@ -45,11 +45,13 @@ three or more create a polygon. Two pairs are rejected. The requested notation
 `area: {{34,45},{100,45},{100,100}}` is accepted, as is ordinary YAML:
 `area: [[34, 45], [100, 45], [100, 100]]`. Quote the brace notation if using a general YAML editor.
 
-Each entry requires `title`, `url` and `area`. Optional fields are:
+Each entry requires `title` and `area`. `url` is optional; an omitted or blank value leaves the point
+or area without a destination but its tooltip remains available. Optional fields are:
 
 | Field | Meaning |
 | --- | --- |
-| `tooltip_description` | Text below the title in the tooltip. |
+| `url` | Point or area destination; relative paths, HTTP(S), `mailto` and `tel` are supported. |
+| `tooltip_description` | Optional text below the title in the tooltip; blank values are omitted. |
 | `tooltip_font_size` | Tooltip font size in pixels, greater than 0 and at most 100; default 14. |
 | `color` | CSS color name or hex for the point icon or polygon; default red. Quote hex values in YAML. |
 | `blink` | Whether the point icon or polygon blinks; default false. |

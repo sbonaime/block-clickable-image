@@ -42,7 +42,8 @@ export function parseAreas(source, base = 'https://example.invalid/') {
       if (typeof item.title !== 'string' || !item.title.trim()) throw new Error('title is required')
       const points = coordinates(item.area)
       if (points.length !== 1 && points.length < 3) throw new Error('an area needs at least three points; a point needs exactly one')
-      const href = safeHref(item.url, base)
+      const href = item.url === undefined || item.url === null || (typeof item.url === 'string' && !item.url.trim())
+        ? null : safeHref(item.url, base)
       let icon = null
       let size = null
       if (points.length === 1) {
@@ -62,7 +63,8 @@ export function parseAreas(source, base = 'https://example.invalid/') {
       }
       const blink = item.blink ?? item.icon_blink ?? false
       if (typeof blink !== 'boolean') throw new Error('blink must be true or false')
-      if (item.tooltip_description !== undefined && typeof item.tooltip_description !== 'string') throw new Error('tooltip_description must be text')
+      if (item.tooltip_description !== undefined && item.tooltip_description !== null &&
+        typeof item.tooltip_description !== 'string') throw new Error('tooltip_description must be text')
       const tooltipFontSize = item.tooltip_font_size ?? 14
       if (typeof tooltipFontSize !== 'number' || !Number.isFinite(tooltipFontSize) || tooltipFontSize <= 0 || tooltipFontSize > 100) {
         throw new Error('tooltip_font_size must be a number greater than 0 and at most 100 pixels')
